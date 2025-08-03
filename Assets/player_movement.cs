@@ -2,10 +2,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
-public class player_movement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
+    public float moveSpeed = 5f;
     private Rigidbody rb;
-    public float movementSpeed;
     private Vector2 moveInput;
 
     void Start()
@@ -15,17 +15,21 @@ public class player_movement : MonoBehaviour
 
     void FixedUpdate()
     {
-        Vector3 velocity = new Vector3(moveInput.x, 0, moveInput.y) * movementSpeed;
-        velocity.y = rb.linearVelocity.y;
-        rb.linearVelocity = velocity;
 
-        Vector3 flat_velocity = new Vector3(moveInput.x, 0, moveInput.y);
-        if (flat_velocity.sqrMagnitude > 0.001f)
-            transform.forward = flat_velocity;
+        Vector3 velocity = new Vector3(moveInput.x, rb.velocity.y, moveInput.y) * moveSpeed;
+        velocity.y = rb.velocity.y;
+        rb.velocity = velocity;
+
+        
+        Vector3 flatVel = new Vector3(moveInput.x, 0, moveInput.y);
+        if (flatVel.sqrMagnitude > 0.001f)
+            transform.forward = flatVel;
     }
 
+    
     public void OnMove(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
+        Debug.Log("Move Input:" + moveInput);
     }
 }
